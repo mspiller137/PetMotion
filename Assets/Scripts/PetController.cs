@@ -60,6 +60,10 @@ public class PetController : MonoBehaviour
     public UnityEvent onGrooming;
     public UnityEvent onRelaxing;
 
+    [Header("Floor Settings")]
+    [SerializeField] private Transform floor;
+    [SerializeField] private float groundOffset = 0.5f;
+
     private Vector2 smoothedFacePosition;
     private Vector2 stationaryReferencePosition;
 
@@ -131,6 +135,7 @@ public class PetController : MonoBehaviour
         }
     }
 
+
     private void FollowFace()
     {
         float screenX = Mathf.Lerp(
@@ -139,34 +144,38 @@ public class PetController : MonoBehaviour
             Mathf.Clamp01(smoothedFacePosition.x)
         );
 
-        float screenY = fixedScreenY;
-
-        if (followVertical)
-        {
-            screenY = Mathf.Lerp(
-                minScreenY,
-                maxScreenY,
-                Mathf.Clamp01(smoothedFacePosition.y)
-            );
-        }
-
         Vector3 viewportPosition = new Vector3(
             screenX,
-            screenY,
+            fixedScreenY,
             cameraDistance
         );
 
         Vector3 targetPosition =
-            sceneCamera.ViewportToWorldPoint(
-                viewportPosition
-            );
+            sceneCamera.ViewportToWorldPoint(viewportPosition);
 
-        transform.position = Vector3.MoveTowards(
+        // Calculate the correct height above the floor.
+        float floorHeight = floor != null
+            ? floor.position.y
+            : 0f;
+
+        targetPosition.y = floorHeight + groundOffset;
+
+        // Keep the pet at its current depth.
+        targetPosition.z = transform.position.z;
+
+        // Smoothly move towards the target.
+        Vector3 newPosition = Vector3.MoveTowards(
             transform.position,
             targetPosition,
             moveSpeed * Time.deltaTime
         );
+
+        // Ensure the pet always remains on the floor.
+        newPosition.y = floorHeight + groundOffset;
+
+        transform.position = newPosition;
     }
+
 
     private void CheckFaceMovement()
     {
