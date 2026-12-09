@@ -1024,6 +1024,7 @@ GameObject:
   - component: {fileID: 1990064126}
   - component: {fileID: 1990064125}
   - component: {fileID: 1990064124}
+  - component: {fileID: 1990064128}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -1124,6 +1125,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1990064128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1990064123}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d915543e83c57c479a274aa4c9bd1e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PetController
+  faceDetector: {fileID: 308963356}
+  sceneCamera: {fileID: 330585545}
+  animator: {fileID: 0}
+  moveSpeed: 3
+  trackingSmoothness: 8
+  cameraDistance: 10
+  followVertical: 0
+  minScreenX: 0.1
+  maxScreenX: 0.9
+  fixedScreenY: 0.2
+  minScreenY: 0.1
+  maxScreenY: 0.9
+  idleDelay: 10
+  stationaryThreshold: 0.05
+  idleBehaviourDuration: 8
+  currentState: 1
+  stationaryTimer: 0
+  behaviourTimer: 0
+  onFollowing:
+    m_PersistentCalls:
+      m_Calls: []
+  onIdle:
+    m_PersistentCalls:
+      m_Calls: []
+  onSleeping:
+    m_PersistentCalls:
+      m_Calls: []
+  onGrooming:
+    m_PersistentCalls:
+      m_Calls: []
+  onRelaxing:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1998139414
 GameObject:
   m_ObjectHideFlags: 0

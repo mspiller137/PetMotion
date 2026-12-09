@@ -38,6 +38,15 @@ public class FaceDetectionManager : MonoBehaviour
     private Image faceBox;
     private float nextDetectionTime;
 
+    public bool FaceDetected { get; private set; }
+
+    public Vector2 FacePosition { get; private set; }
+
+    public float FaceConfidence { get; private set; }
+
+    public float FaceSize { get; private set; }
+
+
     private struct Detection
     {
         public float x;
@@ -243,10 +252,26 @@ public class FaceDetectionManager : MonoBehaviour
 
         if (bestDetection.HasValue)
         {
-            DrawDetection(bestDetection.Value);
+            Detection detection = bestDetection.Value;
+
+            FaceDetected = true;
+
+            FacePosition = new Vector2(
+                detection.x,
+                detection.y
+            );
+
+            FaceConfidence = detection.confidence;
+
+            FaceSize = detection.width * detection.height;
+
+            DrawDetection(detection);
         }
         else
         {
+            FaceDetected = false;
+            FaceConfidence = 0f;
+
             faceBox.gameObject.SetActive(false);
         }
     }
